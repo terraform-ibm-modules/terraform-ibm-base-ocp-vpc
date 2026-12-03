@@ -455,6 +455,12 @@ func TestRoksAddonDefaultConfiguration(t *testing.T) {
 			},
 			Enabled: core.BoolPtr(true),
 		},
+		// Existing App Configuration is used above, so disable the transitive apprapp dependency to avoid deploying a new instance
+		{
+			OfferingName:   "deploy-arch-ibm-apprapp",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
+		},
 	}
 
 	err := options.RunAddonTest()
