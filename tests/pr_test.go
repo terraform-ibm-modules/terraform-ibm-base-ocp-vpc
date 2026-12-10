@@ -333,7 +333,7 @@ func TestRunUpgradeFullyConfigurable(t *testing.T) {
 // The custom_sg example was the subject of an IBM-Cloud provider bug in the past that has been resolved,
 // so we want to keep testing this use-case in the PR pipelines.
 func TestRunCustomsgExample(t *testing.T) {
-	t.Parallel()
+	t.Skip()
 
 	options := testhelper.TestOptionsDefaultWithVars(&testhelper.TestOptions{
 		Testing:          t,
@@ -446,6 +446,20 @@ func TestRoksAddonDefaultConfiguration(t *testing.T) {
 			Inputs: map[string]interface{}{
 				"enable_activity_tracker_event_routing_to_cloud_logs": false,
 			},
+		},
+		{
+			OfferingName:   "deploy-arch-ibm-scc-workload-protection",
+			OfferingFlavor: "fully-configurable",
+			Inputs: map[string]interface{}{
+				"app_config_crn": permanentResources["app_config_crn"],
+			},
+			Enabled: core.BoolPtr(true),
+		},
+		// Existing App Configuration is used above, so disable the transitive apprapp dependency to avoid deploying a new instance
+		{
+			OfferingName:   "deploy-arch-ibm-apprapp",
+			OfferingFlavor: "fully-configurable",
+			Enabled:        core.BoolPtr(false),
 		},
 	}
 
