@@ -142,9 +142,10 @@ variable "worker_pools" {
       (local.ocp_version_num == "4.14" && wp.operating_system == local.os_rhel) ||
       (local.ocp_version_num == "4.15" && contains([local.os_rhel, local.os_rhcos], wp.operating_system)) ||
       (contains(["4.16", "4.17"], local.ocp_version_num) && contains([local.os_rhel9, local.os_rhel, local.os_rhcos], wp.operating_system)) ||
-      (tonumber(local.ocp_version_num) >= 4.18 && contains([local.os_rhel9, local.os_rhcos], wp.operating_system))
+      (tonumber(local.ocp_version_num) >= 4.18 && tonumber(local.ocp_version_num) <= 4.22 && contains([local.os_rhel9, local.os_rhcos], wp.operating_system)) ||
+      (tonumber(local.ocp_version_num) > 4.22 && wp.operating_system == local.os_rhcos)
     ])
-    error_message = "Invalid operating system for the given OCP version. Ensure the OS is compatible with the OCP version. Supported compatible OCP version and OS are v4.14: (REDHAT_8_64); v4.15: (REDHAT_8_64, RHCOS) ; v4.16 and v4.17: (REDHAT_8_64, RHCOS, RHEL_9_64); v4.18 and later: (RHEL_9_64, RHCOS)."
+    error_message = "Invalid operating system for the given OCP version. Ensure the OS is compatible with the OCP version. Supported compatible OCP version and OS are v4.14: (REDHAT_8_64); v4.15: (REDHAT_8_64, RHCOS) ; v4.16 and v4.17: (REDHAT_8_64, RHCOS, RHEL_9_64); v4.18 to v4.22: (RHEL_9_64, RHCOS); RHEL_9_64 is not supported above 4.22, so only RHCOS is supported for versions later than 4.22."
   }
 
   validation {
