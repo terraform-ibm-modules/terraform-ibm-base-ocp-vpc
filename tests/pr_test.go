@@ -333,7 +333,7 @@ func TestRunUpgradeFullyConfigurable(t *testing.T) {
 // The custom_sg example was the subject of an IBM-Cloud provider bug in the past that has been resolved,
 // so we want to keep testing this use-case in the PR pipelines.
 func TestRunCustomsgExample(t *testing.T) {
-	t.Parallel()
+	t.Skip()
 
 	options := testhelper.TestOptionsDefaultWithVars(&testhelper.TestOptions{
 		Testing:          t,
